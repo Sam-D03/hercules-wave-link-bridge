@@ -11,9 +11,9 @@
     <RootNamespace>HerculesWaveBridge</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>..\..\assets\hercules-wave-bridge.ico</ApplicationIcon>
-    <Version>1.2.0</Version>
-    <AssemblyVersion>1.2.0.0</AssemblyVersion>
-    <FileVersion>1.2.0.0</FileVersion>
+    <Version>1.2.1</Version>
+    <AssemblyVersion>1.2.1.0</AssemblyVersion>
+    <FileVersion>1.2.1.0</FileVersion>
     <Product>Hercules Wave Bridge</Product>
     <Description>Use a Hercules Stream 100 as a physical controller for Elgato Wave Link.</Description>
     <RepositoryUrl>https://github.com/Sam-D03/hercules-wave-link-bridge</RepositoryUrl>
@@ -28,5 +28,6 @@
       SkipGetTargetFrameworkProperties="true" />
     <None Include="..\..\README.md" Link="README.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <EmbeddedResource Include="..\..\assets\background.png" LogicalName="AtlasLive.background.png" />
+    <EmbeddedResource Include="..\HerculesWaveBridge.FilePicker\bin\$(Configuration)\net48\win-x64\HerculesWaveBridge.FilePicker.exe" LogicalName="BackgroundPicker.HerculesWaveBridge.FilePicker.exe" />
   </ItemGroup>
 </Project>

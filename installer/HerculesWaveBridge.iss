@@ -1,5 +1,5 @@
 #define MyAppName "Hercules Wave Bridge"
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.2.1"
 #define MyAppPublisher "Sam-D03"
 #define MyAppURL "https://github.com/Sam-D03/hercules-wave-link-bridge"
 #define MyAppExeName "HerculesWaveBridge.exe"
@@ -42,6 +42,7 @@ Source: "..\artifacts\app\{#MyAppExeName}"; DestDir: "{app}"; Flags: ignoreversi
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"
 
 [Registry]
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "{#MyAppName}"; ValueType: string; ValueData: """{app}\{#MyAppExeName}"""; Check: StartupEnabled
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueName: "Hercules Wave Bridge"; Flags: uninsdeletevalue dontcreatekey
 
 [Run]
@@ -50,6 +51,14 @@ Filename: "{app}\{#MyAppExeName}"; Description: "Launch {#MyAppName}"; Flags: no
 [Code]
 const
   HerculesDownloadUrl = 'https://www.hercules.com/en/stream-control/';
+
+function StartupEnabled: Boolean;
+var
+  Command: String;
+begin
+  Result := RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run',
+    '{#MyAppName}', Command) and (Trim(Command) <> '');
+end;
 
 function HerculesRuntimeInstalled: Boolean;
 var

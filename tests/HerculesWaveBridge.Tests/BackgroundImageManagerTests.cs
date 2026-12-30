@@ -10,6 +10,15 @@ public sealed class BackgroundImageManagerTests : IDisposable
     private readonly BridgeLogger _logger = BridgeLogger.CreateDefault();
 
     [Fact]
+    public void AppEmbedsBackgroundPicker()
+    {
+        using var picker = typeof(BackgroundImagePicker).Assembly.GetManifestResourceStream(
+            "BackgroundPicker.HerculesWaveBridge.FilePicker.exe");
+        Assert.NotNull(picker);
+        Assert.True(picker.Length > 0);
+    }
+
+    [Fact]
     public void ExistingCustomImageMigratesToCustomMode()
     {
         Directory.CreateDirectory(_directory);
